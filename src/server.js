@@ -10,6 +10,7 @@ const { Pool } = require('pg');
 
 const app = express();
 const authRoutes = require('./routes/auth');
+const authenticateToken = require("./middleware/authToken");
 
 // configure environment variables
 const hostname = process.env.HOSTNAME;
@@ -56,6 +57,13 @@ app.get('/api/users', async (req, res) => {
             error: "Failed to retrieve users"
         });
     }
+});
+
+// protected dashboard route
+app.get('/dashboard', authenticateToken, (req, res) => {
+    res.sendFile(
+        path.join(__dirname, '../public/views/dashboard.html')
+    );
 });
 
 // configures response if requested route does not exist
