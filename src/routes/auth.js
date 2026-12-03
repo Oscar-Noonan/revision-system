@@ -1,7 +1,7 @@
 require('dotenv').config();
 
-const express = require('express');
 const bcrypt = require('bcryptjs');
+const express = require('express');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 const path = require('path');
