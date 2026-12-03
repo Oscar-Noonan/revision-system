@@ -7,3 +7,5 @@ const router = express.Router();
 const path = require('path');
 
 const secret_key = process.env.SECRET_KEY;
+
+module.exports = router;
