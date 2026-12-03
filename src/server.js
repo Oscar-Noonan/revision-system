@@ -19,6 +19,7 @@ const port = process.env.PORT;
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.static('public'));
+app.use(express.urlencoded({ extended: true }));
 
 // configures routes
 app.use('/api/auth', authRoutes);
