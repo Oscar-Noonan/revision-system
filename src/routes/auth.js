@@ -55,7 +55,7 @@ router.post('/login', async (req, res) => {
     );
 
     res.cookie('token', token, { httpOnly: true });
-    res.redirect('/api/auth/dashboard');
+    res.redirect('/dashboard');
 });
 
 module.exports = router;
