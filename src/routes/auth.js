@@ -34,7 +34,7 @@ router.post('/register', async (req, res) => {
 
     users.push({ username, password: hashedPassword });
     res.sendFile(
-        path.join(__dirname, '../../public/views/register.html'), { message: 'User registered successfully' }
+        path.join(__dirname, '../../public/views/login.html'), { message: 'User registered successfully' }
     );
 });
 
