@@ -4,9 +4,7 @@ require('dotenv').config();
 // import node modules
 const cookieParser = require('cookie-parser');
 const express = require('express');
-const fs = require('fs');
 const path = require('path');
-const { Pool } = require('pg');
 
 const app = express();
 const authRoutes = require('./routes/auth');
