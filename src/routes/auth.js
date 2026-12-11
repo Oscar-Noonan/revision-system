@@ -7,6 +7,7 @@ const router = express.Router();
 const path = require('path');
 
 const secret_key = process.env.SECRET_KEY;
+const pool = require('../config/db.js');
 
 const users = [];
 
