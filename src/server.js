@@ -41,24 +41,6 @@ app.get('/', (req, res) => {
     );
 });
 
-// return a list of all users emails
-app.get('/api/users', async (req, res) => {
-    try {
-        const result = await pool.query(
-            "SELECT * FROM users;"
-        );
-
-        res.json(result.rows);
-
-    } catch (error) {
-        console.error("Database error:", error);
-
-        res.status(500).json({
-            error: "Failed to retrieve users"
-        });
-    }
-});
-
 // protected dashboard route
 app.get('/dashboard', authenticateToken, (req, res) => {
     res.sendFile(
