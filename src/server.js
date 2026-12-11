@@ -12,10 +12,6 @@ const app = express();
 const authRoutes = require('./routes/auth');
 const authenticateToken = require("./middleware/authToken");
 
-// configure environment variables
-const hostname = process.env.HOSTNAME;
-const port = process.env.PORT;
-
 // configures middleware
 app.use(cookieParser());
 app.use(express.json());
@@ -48,5 +44,5 @@ app.use((req, res) => {
 
 // starts a server using express
 app.listen(port, hostname, () => {
-    console.log(`Server running at http://${hostname}:${port}/`);
+    console.log(`Server running at http://${process.env.HOSTNAME}:${process.env.PORT}/`);
 });

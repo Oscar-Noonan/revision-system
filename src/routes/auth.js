@@ -1,12 +1,9 @@
-require('dotenv').config();
-
 const bcrypt = require('bcryptjs');
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const router = express.Router();
 const path = require('path');
 
-const secret_key = process.env.SECRET_KEY;
 const pool = require('../config/db.js');
 
 const users = [];
@@ -54,7 +51,7 @@ router.post('/login', async (req, res) => {
     const token = jwt.sign
     (
         { username: user.username },
-        secret_key,
+        process.env.SECRET_KEY,
         { expiresIn: '1h' }
     );
 
